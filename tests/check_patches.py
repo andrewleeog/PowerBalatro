@@ -12,12 +12,14 @@ entries = tomllib.loads((root / 'lovely/patches.toml').read_text())['patches']
 patches = [entry['pattern'] for entry in entries if 'pattern' in entry]
 regex_patches = [entry['regex'] for entry in entries if 'regex' in entry]
 modules = [entry['module'] for entry in entries if 'module' in entry]
-assert len(modules) == 1 and modules[0]['name'] == 'runstats.runtime' and modules[0]['before'] == 'main.lua'
-assert (root / modules[0]['source']).is_file()
+assert {module['name'] for module in modules} == {'runstats.runtime', 'powerbalatro.updates', 'powerbalatro.updates.json', 'powerbalatro.updates.network'}
+assert all(module['before'] == 'main.lua' and (root / module['source']).is_file() for module in modules)
+manifest = json.loads((root / 'manifest.json').read_text())
+assert f"version = '{manifest['version']}'" in (root / 'updates/checker.lua').read_text()
 mods = Path(os.environ.get('BALATRO_MODS_DIR', str(Path.home() / '.local/share/Steam/steamapps/compatdata/2379780/pfx/drive_c/users/steamuser/AppData/Roaming/Balatro/Mods')))
 dump = mods / 'lovely/dump'
 game_src = Path(os.environ.get('BALATRO_GAME_SRC', str(root.parent / 'game-src')))
-compiled = []
+compiled = [root / module['source'] for module in modules]
 with tempfile.TemporaryDirectory(prefix='runstats-patches-') as temp:
     for label, source in [('vanilla', game_src), ('installed-mods', dump)]:
         if not source.exists():

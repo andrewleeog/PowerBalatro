@@ -7,13 +7,21 @@ A Balatro mod by **andrewleeog** for tracking the current run, with summaries, c
 Requires [Lovely](https://github.com/ethangreen-dev/lovely-injector). [Steamodded](https://github.com/Steamodded/smods) is optional.
 
 1. Download `PowerBalatro.zip` from the [latest release](https://github.com/andrewleeog/PowerBalatro/releases/latest), or clone this repository.
-2. Place the repository's contents in a `PowerBalatro` folder inside your Balatro `Mods` directory. `manifest.json`, `BalatroRunStats.lua`, and `lovely/` should be directly inside that folder.
+2. Place the repository's contents in a `PowerBalatro` folder inside your Balatro `Mods` directory. `manifest.json`, `BalatroRunStats.lua`, `lovely/`, and `updates/` should be directly inside that folder.
 3. If replacing an older installation, rename or remove its old `BalatroRunStats` folder so only one copy of the mod is installed. Older release ZIPs use that former folder name; rename the extracted folder to `PowerBalatro`.
 4. Restart Balatro.
 
 Open **PowerBalatro** from the pause menu or the win/game-over screen. After viewing a completed run, Back returns to the result screen.
 
 PowerBalatro uses flat, dark table rows and disables its own text shadows for readability at small UI scales. These adjustments apply only to its menu.
+
+## Update notifications
+
+PowerBalatro checks this repository's **latest published stable GitHub release** once when Balatro starts, in a background thread. A newer version opens a notification at the main menu. During a run, it waits until blind selection to show a brief notice instead of interrupting a hand. Each available version is announced at most once per session.
+
+Open **PowerBalatro → Updates** for **Check Now**, **Open GitHub Release**, and a persistent **Startup checks** toggle. Checks only retrieve public release metadata; no GitHub login is needed, no run statistics are uploaded, and nothing is downloaded or installed automatically. Offline play and GitHub rate limits do not prevent the mod from loading. Manual checks are limited to one every 30 seconds.
+
+Updates are detected from published releases such as `v1.7.0`, not ordinary commits to `main`, drafts, or prereleases. Release tags must use `vMAJOR.MINOR.PATCH` (or `MAJOR.MINOR.PATCH`). When preparing a release, keep `manifest.json` and `updates/checker.lua`'s installed version in sync, and include the entire `updates/` folder in both release ZIPs. The HTTPS worker uses Windows WinHTTP or system libcurl on Linux/macOS, with certificate validation and bounded response sizes/timeouts. If the backend is unavailable, the release-page link remains usable.
 
 ## Pages
 
@@ -58,6 +66,10 @@ Without Steamodded, Lovely loads the mod directly and the probability tracker ob
 Requires LuaJIT and Python 3.11+. Run the standalone suite from this repository's root:
 
 ```sh
+luajit tests/updates.lua
+luajit tests/update_network.lua
+# Optional live HTTPS check against this public repository:
+luajit tests/update_network.lua --live
 RUNSTATS_TEST_MODE=vanilla luajit tests/dashboard.lua
 RUNSTATS_TEST_MODE=vanilla python3 tests/check_patches.py
 ```

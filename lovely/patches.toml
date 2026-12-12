@@ -11,6 +11,24 @@ source = "BalatroRunStats.lua"
 before = "main.lua"
 name = "runstats.runtime"
 
+[[patches]]
+[patches.module]
+source = "updates/checker.lua"
+before = "main.lua"
+name = "powerbalatro.updates"
+
+[[patches]]
+[patches.module]
+source = "updates/json.lua"
+before = "main.lua"
+name = "powerbalatro.updates.json"
+
+[[patches]]
+[patches.module]
+source = "updates/network.lua"
+before = "main.lua"
+name = "powerbalatro.updates.network"
+
 # Start the attribution baseline after before-hand effects have set hand levels.
 [[patches]]
 [patches.pattern]

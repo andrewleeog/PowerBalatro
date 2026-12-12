@@ -3839,6 +3839,10 @@ function create_UIBox_runstats()
         for _, row in ipairs(joker_target_columns()) do contents[#contents + 1] = row end
     end
 
+    if RS.updater then
+        contents[#contents + 1] = UIBox_button{label = {RS.updater.available and ('Update available: ' .. RS.updater.available) or 'Updates'},
+            button = 'powerbalatro_updates', minw = 3.6, minh = 0.35, scale = 0.25, colour = G.C.BLUE}
+    end
     local definition = create_UIBox_generic_options({
         full_width = true, contents = contents,
         back_func = RS._return_screen and 'runstats_return_to_result' or 'exit_overlay_menu',
@@ -3887,5 +3891,9 @@ G.FUNCS.runstats_tab_consumables = function()
 end
 
 G.FUNCS.runstats_tab_scoring = function() RS._tab, RS._scoring_page = 'scoring', 1; RS.show_menu() end
+
+-- Missing update dependencies must never prevent run statistics from loading.
+local updates_ok, updates = pcall(require, 'powerbalatro.updates')
+if updates_ok and Game and Game.update then updates.attach(RS) end
 
 return RS

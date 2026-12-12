@@ -6,6 +6,6 @@
   ],
   "description": "Tracks run statistics, per-hand Joker scoring contributions, income and spending sources, poker-hand levels, deck composition, card use rates and triggers, consumables, shop history, edition rates, reroll efficiency and probabilities. Requires Lovely; Steamodded is optional.",
   "prefix": "rs",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "main_file": "BalatroRunStats.lua"
 }
